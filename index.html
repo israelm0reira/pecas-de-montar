@@ -3,79 +3,272 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Peças de Montar — Blocos para Criar</title>
+<title>Bloco Montar — Peças para Criar o Imaginário</title>
+<meta name="description" content="Peças de montar estilo LEGO para crianças e adultos construírem qualquer coisa. Qualidade, criatividade e diversão.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <nav class="navbar">
-    <div class="logo">Peças<span>de Montar</span></div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="logo" aria-label="Página inicial">
+      <div class="logo-mark"></div>
+      <span>Bloco<span class="dot">Montar</span></span>
+    </a>
+
     <ul class="nav-links">
       <li><a href="#inicio">Início</a></li>
       <li><a href="#catalogo">Peças</a></li>
-      <li><a href="#montar">Como Montar</a></li>
+      <li><a href="#categorias">Categorias</a></li>
+      <li><a href="#sobre">Sobre</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
-    <div class="cart" id="cart" title="Carrinho">
-      <span class="cart-count">0</span>
-      <a href="#carrinho">🛒</a>
-    </div>
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
-  </nav>
-</header>
 
+    <div class="nav-actions">
+      <button class="icon-btn search-btn" aria-label="Buscar">🔍</button>
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Carrinho">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu"></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Search overlay -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-container">
+    <button class="close-search" id="closeSearch">×</button>
+    <input type="text" id="searchInput" placeholder="Buscar peças…">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- Cart drawer -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2>Seu Carrinho</h2>
+    <button class="close-cart" id="closeCart">×</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <!-- items injetados por JS -->
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">R$ 0,00</span>
+    </div>
+    <button class="btn-full" id="checkoutBtn">Finalizar compra</button>
+  </div>
+</div>
+<div class="cart-backdrop" id="cartBackdrop"></div>
+
+<!-- Hero -->
 <section id="inicio" class="hero">
-  <div class="hero-content">
-    <h1>Monte o que imaginar</h1>
-    <p>Peças de encaixe estilo LEGO para crianças e adultos criarem qualquer coisa.</p>
-    <a href="#catalogo" class="btn">Ver Peças</a>
+  <div class="hero-bg"></div>
+  <div class="container hero-content">
+    <span class="badge">Nova coleção 2026</span>
+    <h1>Monte o que<br>sua imaginação mandar</h1>
+    <p>Peças de encaixe de alta qualidade para crianças e adultos construírem qualquer criação. Blocos resistentes, cores vibrantes e infinitas possibilidades.</p>
+    <div class="hero-actions">
+      <a href="#catalogo" class="btn primary">Ver todas as peças</a>
+      <a href="#categorias" class="btn outline">Conhecer categorias</a>
+    </div>
   </div>
-  <div class="hero-visual">
-    <div class="brick large red"></div>
-    <div class="brick medium yellow"></div>
-    <div class="brick small blue"></div>
-    <div class="brick medium green"></div>
-    <div class="brick small red"></div>
-    <div class="brick large white"></div>
+  <div class="hero-bricks">
+    <div class="brick deco red large"></div>
+    <div class="brick deco blue medium"></div>
+    <div class="brick deco yellow small"></div>
+    <div class="brick deco green medium"></div>
+    <div class="brick deco white large"></div>
+    <div class="brick deco black small"></div>
+    <div class="brick deco red small"></div>
+    <div class="brick deco blue large"></div>
   </div>
 </section>
 
+<!-- Estatísticas -->
+<section class="stats">
+  <div class="container">
+    <div class="stat-grid">
+      <div class="stat">
+        <span class="stat-number">10.000+</span>
+        <span class="stat-label">peças vendidas</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">50+</span>
+        <span class="stat-label">cores e formatos</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">99%</span>
+        <span class="stat-label">satisfação dos clientes</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">24h</span>
+        <span class="stat-label">entrega expressa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categorias -->
+<section id="categorias" class="categorias">
+  <div class="container">
+    <div class="section-header">
+      <h2>Categorias</h2>
+      <p>Escolha o tipo de peça que vai dar vida à sua criação.</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card" data-cat="blocos">
+        <div class="cat-icon">🧱</div>
+        <h3>Blocos de Encaixe</h3>
+        <p>O clássico que nunca sai de moda.</p>
+      </div>
+      <div class="cat-card" data-cat="placas">
+        <div class="cat-icon">🟦</div>
+        <h3>Placas e Bases</h3>
+        <p>Fundamentos para construções grandes.</p>
+      </div>
+      <div class="cat-card" data-cat="rodas">
+        <div class="cat-icon">🛞</div>
+        <h3>Rodas e Peças Móveis</h3>
+        <p>Para veículos e criações que se movem.</p>
+      </div>
+      <div class="cat-card" data-cat="especiais">
+        <div class="cat-icon">⭐</div>
+        <h3>Peças Especiais</h3>
+        <p>Detalhes que fazem a diferença.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Catálogo -->
 <section id="catalogo" class="catalogo">
-  <h2>Nossas Peças</h2>
-  <div class="grid" id="pecasGrid"></div>
-</section>
+  <div class="container">
+    <div class="section-header">
+      <h2>Todas as Peças</h2>
+      <p>Navegue por nossa coleção completa.</p>
+    </div>
 
-<section id="montar" class="montar">
-  <h2>Como Montar</h2>
-  <div class="steps">
-    <div class="step">
-      <div class="num">1</div>
-      <h3>Escolha as peças</h3>
-      <p>Separe os blocos pelas cores e tamanhos que vai usar.</p>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="todos">Todos</button>
+      <button class="filter-btn" data-filter="blocos">Blocos</button>
+      <button class="filter-btn" data-filter="placas">Placas</button>
+      <button class="filter-btn" data-filter="rodas">Rodas</button>
+      <button class="filter-btn" data-filter="especiais">Especiais</button>
     </div>
-    <div class="step">
-      <div class="num">2</div>
-      <h3>Encaixe</h3>
-      <p>Pressione um bloco sobre o outro até ouvir o clique.</p>
-    </div>
-    <div class="step">
-      <div class="num">3</div>
-      <h3>Construa</h3>
-      <p>Vá camada por camada até formar o seu modelo.</p>
+
+    <div class="product-grid" id="productGrid">
+      <!-- produtos injetados por JS -->
     </div>
   </div>
 </section>
 
+<!-- Destaque -->
+<section class="destaque">
+  <div class="container destaque-inner">
+    <div class="destaque-texto">
+      <h2>Qualidade que segura qualquer criação</h2>
+      <p>Nossas peças são produzidas com plástico ABS de alta resistência, encaixe perfeito e cores que não desbotam. Seguras para crianças a partir de 3 anos.</p>
+      <ul class="features-list">
+        <li>✅ Encaixe firme e preciso</li>
+        <li>✅ Cores vibrantes e duráveis</li>
+        <li>✅ Compatível com peças padrão</li>
+        <li>✅ Atende normas de segurança</li>
+      </ul>
+    </div>
+    <div class="destaque-imagem">
+      <div class="brick showcase large red"></div>
+      <div class="brick showcase medium blue"></div>
+      <div class="brick showcase small yellow"></div>
+      <div class="brick showcase medium green"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Sobre -->
+<section id="sobre" class="sobre">
+  <div class="container sobre-grid">
+    <div class="sobre-texto">
+      <h2>Sobre a Bloco Montar</h2>
+      <p>Criamos peças de montar para estimular a criatividade, a coordenação motora e o raciocínio espacial de crianças e adultos. Acredito que construir com as mãos é uma das melhores formas de aprender brincando.</p>
+      <p>Cada peça é pensada para durar anos e passar de geração em geração.</p>
+    </div>
+    <div class="sobre-imagem">
+      <div class="brick showcase large yellow"></div>
+      <div class="brick showcase small red"></div>
+      <div class="brick showcase medium white"></div>
+      <div class="brick showcase small blue"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
 <section id="contato" class="contato">
-  <h2>Contato</h2>
-  <p>Quer saber mais ou fazer um pedido? Mande uma mensagem.</p>
-  <a href="mailto:contato@pecasdemontar.com" class="btn">contato@pecasdemontar.com</a>
-  <a href="https://wa.me/5511999999999" class="btn btn-whatsapp">WhatsApp</a>
+  <div class="container contato-inner">
+    <div class="contato-texto">
+      <h2>Fale conosco</h2>
+      <p>Tem dúvidas sobre peças, pedidos ou entregas? Mande uma mensagem.</p>
+      <div class="contato-info">
+        <div class="contato-item">
+          <span class="icon">✉️</span>
+          <div>
+            <strong>E-mail</strong>
+            <a href="mailto:contato@blocmontar.com">contato@blocmontar.com</a>
+          </div>
+        </div>
+        <div class="contato-item">
+          <span class="icon">💬</span>
+          <div>
+            <strong>WhatsApp</strong>
+            <a href="https://wa.me/5511999999999">(11) 99999-9999</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contato-form">
+      <form id="contactForm">
+        <div class="form-group">
+          <label>Nome</label>
+          <input type="text" required placeholder="Seu nome">
+        </div>
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" required placeholder="seu@email.com">
+        </div>
+        <div class="form-group">
+          <label>Mensagem</label>
+          <textarea required placeholder="Como podemos ajudar?"></textarea>
+        </div>
+        <button type="submit" class="btn primary full">Enviar mensagem</button>
+      </form>
+    </div>
+  </div>
 </section>
 
 <footer>
-  <p>Peças de Montar — Blocos para Criar. &copy; 2026</p>
+  <div class="container footer-inner">
+    <div class="footer-logo">
+      <div class="logo-mark"></div>
+      <span>Bloco<span class="dot">Montar</span></span>
+    </div>
+    <p>&copy; 2026 Bloco Montar. Peças para criar o imaginário.</p>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">YouTube</a>
+    </div>
+  </div>
 </footer>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span id="toastMsg">Produto adicionado ao carrinho!</span>
+</div>
 
 <script src="script.js"></script>
 </body>
